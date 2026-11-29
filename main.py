@@ -3,6 +3,7 @@ import random
 load_done = False
 fairydust = 0
 fairydust_msg = False
+from1 = "..."
 fd_amount = 0   #(amount that is increased or decreased by. + or -)
 travelling = False
 store_open = False
@@ -82,7 +83,8 @@ def loading():
     q.dot(100, "white")
     q.color("green")
     q.write("LOADING...", align = "center", font = ("Impact", 30, "bold"))
-    screen.tracer(1)
+    screen.update()
+    #screen.tracer(1)
 
 def move_tut():
     global right_tried
@@ -97,6 +99,7 @@ def move_tut():
     if m_tut == False:
         q.color("white")
         q.clear()
+        screen.update()
         q.hideturtle()
         q.goto(0, 0)
         q.write("Use arrow keys to move. Try them out!", align = "center", font = ("Verdana", 18, "bold"))
@@ -133,12 +136,14 @@ def left():
     p.setheading(0)
     screen.tracer(0)
     p.right(180)
-    screen.tracer(1)
+    #screen.tracer(1)
     p.forward(50)
     active = False
     left_tried = True
+    screen.update()
     if m_tut == False:
         move_tut()
+        screen.update()
 
 def right():
     global active
@@ -151,8 +156,10 @@ def right():
     p.forward(50)
     active = False
     right_tried = True
+    screen.update()
     if m_tut == False:
         move_tut()
+        screen.update()
 
 def up():
     global active
@@ -164,12 +171,14 @@ def up():
     p.setheading(0)
     screen.tracer(0)
     p.left(90)
-    screen.tracer(1)
+    #screen.tracer(1)
     p.forward(50)
     active = False
     up_tried = True
+    screen.update()
     if m_tut == False:
         move_tut()
+        screen.update()
 
 def down():
     global active
@@ -181,17 +190,20 @@ def down():
     p.setheading(0)
     screen.tracer(0)
     p.right(90)
-    screen.tracer(1)
+    #screen.tracer(1)
     p.forward(50)
     active = False
     down_tried = True
-    if move_tut == False:
+    screen.update()
+    if m_tut == False:
         move_tut()
+        screen.update()
 
 def shop_refresh():
     global store_sv
     global store_working
     q.clear()  #so the store-notif msg only ends up staying for a few seconds
+    screen.update()
     m.showturtle()
     m.penup()
     m.goto(shop_corner)
@@ -199,19 +211,23 @@ def shop_refresh():
     if store_sv <= 0: #error
         m.color("red")
         m.write("Error", align = "center", font = ("Impact", 5, "italic"))
+        screen.update()
         store_working = False
     if store_sv >= 0:
         m.color("orange")
         m.pencolor("gray")
         m.write(store_sv + "/3 visits", align = "center", font = ("Courier New", 5, "normal"))
+        screen.update()
         store_working = True
     if store_sv > 3:
         m.color("red")
         m.write("Store locked. Wait 5 mins!", align = "center", font = ("Courier New", 5, "normal"))
+        screen.update()
         store_working = False
     else:  #if store_sv == 0:
         m.color("green")
         m.write("Store open!", align = "center", font = ("Courier New", 5, "normal"))
+        screen.update()
         store_working = True
     if store_working == True:
         if p.distance(m) <= 5:
@@ -261,6 +277,10 @@ def shop_refresh():
                     m.right(90)
                     m.forward(50)
                     m.write("Supernatural Wand: 100 fairydust", align = "center", font = ("Impact", 15, "italic"))
+                    screen.update()
+
+screen.onkey(shop_refresh, "m")
+screen.listen()
 
 #animations
 def sleepy():
@@ -280,6 +300,7 @@ def sleep():
         p.color("white")
         p.speed(2)
         p.showturtle()
+        screen.update()
 
 screen.onkey(left, "Left")
 screen.listen()
@@ -322,11 +343,13 @@ def title_upd():
         t.dot(24, "orange")
         t.goto(-15, 20)
         t.dot(12, "purple")
+        screen.update()
         load_done = True
         t.clear()
         t.hideturtle()
         #time.sleep(1.5)
         screen.ontimer(travelling_msg_falsifier, 3500)
+        screen.update()
     #if travelling == False:
 
 def fairydust_msg_falsifier():
@@ -343,9 +366,11 @@ def fairydust_message():
         #fd_amount
         fairydust += 5
         t.write("<from " + from1 + ">  + " + str(fd_amount) + " fairydust", align = "right", font = ("Courier New", 15, "italic"))
+        screen.update()
         fd.goto(stats_corner)
         fd.write("fd." + str(fairydust) + ".m." + str(magic) + ".", align = "right", font = ("Verdana", 5, "bold"))
         screen.ontimer(fairydust_msg_falsifier, 3500)
+        screen.update()
 
 def boundary_l():
     if p.distance(l) <= 1:
@@ -357,9 +382,11 @@ def boundary_l():
         t.write(b_msg, align = "left", font = ("Verdana", 5, "underline"))
         #b.color("red")
         p.backward(80)
+        screen.update()
     else:
         b.clear()
         t.clear()
+        screen.update()
 
 def boundary_r():
     if p.distance(r) <= 1:
@@ -368,8 +395,10 @@ def boundary_r():
         b.write(b_msg, align = "right", font = ("Verdana", 5, "underline"))
         b.color("red")
         b.backward(80)
+        screen.update()
     else:
         b.clear()
+        screen.update()
 
 #maintenance
 def freeze():
@@ -378,25 +407,31 @@ def freeze():
     p.goto(0, 0)
     p.speed(2)
     p.showturtle()
+    screen.update()
 
 def move_lock():
     global moveable
     if moveable == False:
         screen.ontimer(freeze, 10)
+        screen.update()
 
 def script_clearer():
     fd.clear()
+    screen.update()
 
 def trail_clearer():
     p.clear()
+    screen.update()
 #timers
 def trail_clear():
     screen.ontimer(trail_clearer, 1500)
+    screen.update()
 
 def shop_notif():
     q.penup()
     q.goto(footer)
     q.write("Store will open in 1 minute", align = "center", font = ("Verdana", 10, "underline"))
+    screen.update()
 
 l.showturtle()
 r.showturtle()
@@ -413,27 +448,32 @@ p.speed(2)
 def spawn_in_scene():
     global moveable
     global p_size
-    screen.tracer(1)
+    #screen.tracer(1)
     p.showturtle()
     q.clear()
     for loop in range(20):
         screen.tracer(0)
         p.setheading(0)
         p.left(90)
-        screen.tracer(1)
+        #screen.tracer(1)
         p.color(random.choice(p_colors))
         p.shapesize(stretch_wid = p_size * 0.2, stretch_len = p_size, outline = 1)
         p.shape("circle")
         p_size -= 2
+        screen.update()
     #time.sleep(1.5)
     p.hideturtle()
     p.color("blue")
     p.showturtle()
+    screen.update()
     loading()
+    screen.update()
     moveable = True
     move_tut()
+    screen.update()
     if response == b:
         fairydust_message()
+        screen.update()
 
 screen.bgcolor("black")
 spawn_in_scene()
@@ -442,11 +482,12 @@ p.shape("circle")
 p.pencolor("green")
 p.color("blue")
 p.showturtle()
+screen.update()
 
 screen.ontimer(boundary_l, 100)
 screen.ontimer(boundary_r, 100)
 screen.ontimer(script_clearer, 3000)
-screen.ontimer(zzz, 15000) #every 15 seconds, p-turtle/fairy goes zzz. Most fairies don't sleep so often. Don't get caught as a not-true-fairy!
+screen.ontimer(sleep, 15000) #every 15 seconds, p-turtle/fairy goes zzz. Most fairies don't sleep so often. Don't get caught as a not-true-fairy!
 screen.ontimer(shop_refresh, 300000)  #every 5 mins: store function triggerd (store opens.)
 screen.ontimer(shop_notif, 288000)  #every 4.8 mins; for store notif/alert
 
