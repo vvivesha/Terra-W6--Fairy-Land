@@ -34,9 +34,13 @@ travelling = True
 active = False
 zzz = False
 
+p_size = 41
+p_colors = ["blue", "green", "pink", "yellow", "orange", "white", "gray", "purple", "red"]
 store_working = True
 
 q = turtle.Turtle()  #random work for the game
+l = turtle.Turtle()  #for left boundary
+r = turtle.Turtle()  #for right boundary
 t = turtle.Turtle()
 p = turtle.Turtle()
 fd = turtle.Turtle()  #fd for fairydust
@@ -59,12 +63,39 @@ stats_corner = (p_max, footer_y) #close by dr_corner but a bit elevated on y-axi
 shop_corner = (n_max + 50, u_max - 50)
 magic = 0 #magic amount or level of magic. Total needed = 8 for now..?
 
+l.showturtle()
+r.showturtle()
+l,penup()
+r.penup()
+screen.tracer(0)
+l.goto(n_max - 10, 0)
+r.goto(p_max + 10, 0)
+l.shapesize()
+
 p.hideturtle()
 p.speed(2)
+
+def spawn_in_scene():
+    global p_size
+    p.setheading(1)
+    p.showturtle()
+    for loop in range(20):
+        p.color(random.choice(p_colors))
+        p.shapesize(stretch_wid = p_size * 0.2, stretch_len = p_size, outline = 1)
+        p.shape("circle")
+        p_size -= 2
+    time.sleep(1.5)
+    p.hideturtle()
+    p.color("blue")
+    p.showturtle()
+
+screen.bgcolor("black")
+spawn_in_scene()
 p.shapesize(stretch_wid = 0.2, stretch_len = 1, outline = 1)
 p.shape("circle")
 p.pencolor("green")
 p.color("blue")
+p.showturtle()
 
 
 def left():
@@ -218,6 +249,27 @@ screen.listen()
 screen.onkey(down, "Down")
 screen.listen()
 
+#game physics:
+def boundary_l():
+    if p.distance(b) <= 1:
+        b.color("red")
+        b_msg = random.choice(["Hey!", "stoooppp", "nuh-huh", "too far out!", "life's not that ez."])
+        b.write(b_msg, align = "left", font = ("Verdana", 5, "underline"))
+        b.color("red")
+        b.backward(80)
+    else:
+        b.clear()
+
+def boundary_r():
+    if p.distance(b) <= 1:
+        b.color("red")
+        b_msg = random.choice(["Hey!", "stoooppp", "nuh-huh", "too far out!", "life's not that ez."])
+        b.write(b_msg, align = "right", font = ("Verdana", 5, "underline"))
+        b.color("red")
+        b.backward(80)
+    else:
+        b.clear()
+
 #maintenance
 def script_clearer():
     fd.clear()
@@ -234,6 +286,8 @@ def shop_notif():
     q.write("Store will open in 1 minute", align = "center", font = ("Verdana", 10, "underline"))
 
 
+screen.ontimer(boundary_l, 100)
+screen.ontimer(boundary_r, 100)
 screen.ontimer(script_clearer, 3000)
 screen.ontimer(zzz, 15000) #every 15 seconds, p-turtle/fairy goes zzz. Most fairies don't sleep so often. Don't get caught as a not-true-fairy!
 screen.ontimer(shop_refresh, 300000)  #every 5 mins: store function triggerd (store opens.)
