@@ -70,10 +70,10 @@ up_tried = False
 left_tried = False
 down_tried = False
 right_tried = False
-up = "up"
-down = "down"
-left = "left"
-right = "right"
+up1 = "up"
+down1 = "down"
+left1 = "left"
+right1 = "right"
 
 def loading():
     screen.tracer(0)
@@ -89,10 +89,10 @@ def move_tut():
     global left_tried
     global up_tried
     global down_tried
-    global Up
-    global down
-    global left
-    global right
+    global up1
+    global down1
+    global left1
+    global right1
     global m_tut
     if m_tut == False:
         q.clear()
@@ -111,7 +111,7 @@ def move_tut():
             left = " "
         if right_tried == True:
             right = " "
-        q.write("Press the " + up + ", " + down + ", " + left + ", and " + right + " arrow keys to complete the tutorial.", align = "center", font = ("Verdana", 10, "underline"))
+        q.write("Press the " + up1 + ", " + down1 + ", " + left1 + ", and " + right1 + " arrow keys to complete the tutorial.", align = "center", font = ("Verdana", 10, "underline"))
 
 
 
