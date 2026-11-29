@@ -49,6 +49,7 @@ p = turtle.Turtle()
 fd = turtle.Turtle()  #fd for fairydust
 m = turtle.Turtle()  #merchant-fairy-turtle
 
+p.penup()
 t.color("green")
 width = screen.window_width()
 height = screen.window_height()
@@ -123,6 +124,7 @@ def move_tut():
         q.write("<FG>  PSST! You are the fairy in blue!", align = "center", font = ("Courier New", 10, "italic"))
         if up1 == ", " and down1 == ", " and left1 == ", " and right1 == ", ":
             m_tut = True
+            q.clear()
 
 
 
@@ -144,6 +146,8 @@ def left():
     if m_tut == False:
         move_tut()
         screen.update()
+    if m_tut == True:
+        q.clear()
 
 def right():
     global active
@@ -160,6 +164,8 @@ def right():
     if m_tut == False:
         move_tut()
         screen.update()
+    if m_tut == True:
+        q.clear()
 
 def up():
     global active
@@ -179,6 +185,8 @@ def up():
     if m_tut == False:
         move_tut()
         screen.update()
+    if m_tut == True:
+        q.clear()
 
 def down():
     global active
@@ -198,6 +206,8 @@ def down():
     if m_tut == False:
         move_tut()
         screen.update()
+    if m_tut == True:
+        q.clear()
 
 def shop_refresh():
     global store_sv
@@ -216,7 +226,7 @@ def shop_refresh():
     if store_sv >= 0:
         m.color("orange")
         m.pencolor("gray")
-        m.write(store_sv + "/3 visits", align = "center", font = ("Courier New", 5, "normal"))
+        m.write(str(store_sv) + "/3 visits", align = "center", font = ("Courier New", 5, "normal"))
         screen.update()
         store_working = True
     if store_sv > 3:
@@ -316,9 +326,10 @@ def travelling_msg_falsifier():
     global travelling
     travelling = False
 
-def title_upd():
-    global travelling
-    global load_done
+# def title_upd():
+    #global travelling
+    #global load_done
+    #print("HIIIII")
     if travelling == True:
         load_done = False
         screen.title("Teleporting to Fairy Land...")
@@ -376,7 +387,7 @@ def boundary_l():
     if p.distance(l) <= 1:
         b.color("red")
         b_msg = random.choice(["Hey!", "stoooppp", "nuh-huh", "too far out!", "life's not that ez."])
-        t.hidturtle()
+        t.hideturtle()
         t.goto(0, 0)
         t.pencolor(red)
         t.write(b_msg, align = "left", font = ("Verdana", 5, "underline"))
@@ -394,7 +405,7 @@ def boundary_r():
         b_msg = random.choice(["Hey!", "stoooppp", "nuh-huh", "too far out!", "life's not that ez."])
         b.write(b_msg, align = "right", font = ("Verdana", 5, "underline"))
         b.color("red")
-        b.backward(80)
+        p.backward(80)
         screen.update()
     else:
         b.clear()
@@ -419,13 +430,13 @@ def script_clearer():
     fd.clear()
     screen.update()
 
-def trail_clearer():
-    p.clear()
-    screen.update()
+#def trail_clearer():
+  #  p.clear()
+  #  #screen.update()
 #timers
-def trail_clear():
-    screen.ontimer(trail_clearer, 1500)
-    screen.update()
+#def trail_clear():
+  #  screen.ontimer(trail_clearer, 1500)
+ #   screen.update()
 
 def shop_notif():
     q.penup()
@@ -440,7 +451,7 @@ r.penup()
 screen.tracer(0)
 l.goto(n_max - 10, 0)
 r.goto(p_max + 10, 0)
-l.shapesize()
+#l.shapesize()
 
 p.hideturtle()
 p.speed(2)
@@ -484,22 +495,47 @@ p.color("blue")
 p.showturtle()
 screen.update()
 
-screen.ontimer(boundary_l, 100)
-screen.ontimer(boundary_r, 100)
-screen.ontimer(script_clearer, 3000)
-screen.ontimer(sleep, 15000) #every 15 seconds, p-turtle/fairy goes zzz. Most fairies don't sleep so often. Don't get caught as a not-true-fairy!
-screen.ontimer(shop_refresh, 300000)  #every 5 mins: store function triggerd (store opens.)
-screen.ontimer(shop_notif, 288000)  #every 4.8 mins; for store notif/alert
+def boundary_timer():
+    boundary_l()
+    boundary_r()
+    screen.ontimer(boundary_timer, 100)
 
-while True:
-    trail_clear()  #clears p-turtle's trail every 1.5 seconds.
-    if travelling == True:
-        title_upd()
-    if fairydust_msg == True:
-        fairydust_message()
-    if fairydust_msg == False:
-        t.clear()
-        fd.clear()
+def script_clearer_timer():
+    script_clearer()
+    screen.ontimer(script_clearer_timer, 3000)
+
+def sleep_timer():
+    sleep()
+    screen.ontimer(sleep_timer, 15000) #every 15 seconds, p-turtle/fairy goes zzz. Most fairies don't sleep so often. Don't get caught as a not-true-fairy!
+
+def shop_refresh_timer():
+    shop_refresh()
+    screen.ontimer(shop_refresh_timer, 300000)  #every 5 mins: store function triggerd (store opens.)
+
+def shop_notif_timer():
+    shop_notif()
+    screen.ontimer(shop_notif_timer, 288000)  #every 4.8 mins; for store notif/alert
+
+def fairydust_msg_timer():
+    fairydust_message()
+    screen.ontimer(fairydust_msg_timer, 2000)
+
+boundary_timer()
+script_clearer_timer()
+sleep_timer()
+shop_refresh_timer()
+shop_notif_timer()
+fairydust_msg_timer()
+
+#while True:
+    #trail_clear()  #clears p-turtle's trail every 1.5 seconds.
+    #if travelling == True:
+     #   title_upd()
+    #if fairydust_msg == True:
+     #   fairydust_message()
+    #if fairydust_msg == False:
+       # t.clear()
+       # fd.clear()
 
 #fd_amount = fairydust_amount but quicker to type.
-screen.update()
+#screen.update()
