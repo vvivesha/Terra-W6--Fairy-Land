@@ -37,6 +37,7 @@ zzz = False
 p_size = 41
 p_colors = ["blue", "green", "pink", "yellow", "orange", "white", "gray", "purple", "red"]
 store_working = True
+moveable = False
 
 q = turtle.Turtle()  #random work for the game
 l = turtle.Turtle()  #for left boundary
@@ -60,12 +61,12 @@ footer = (0, footer_y)
 dr_corner = (p_max, d_max)  #down-right corner (bottom-right corner)
 stats_corner = (p_max, footer_y) #close by dr_corner but a bit elevated on y-axis so it will be noticed better
 #more variables!
-shop_corner = (n_max + 50, u_max - 50)
+shop_corner = ((n_max * -1) + 50, u_max - 50)
 magic = 0 #magic amount or level of magic. Total needed = 8 for now..?
 
 l.showturtle()
 r.showturtle()
-l,penup()
+l.penup()
 r.penup()
 screen.tracer(0)
 l.goto(n_max - 10, 0)
@@ -76,10 +77,15 @@ p.hideturtle()
 p.speed(2)
 
 def spawn_in_scene():
+    global moveable
     global p_size
-    p.setheading(1)
+    screen.tracer(1)
     p.showturtle()
     for loop in range(20):
+        screen.tracer(0)
+        p.setheading(0)
+        p.left(90)
+        screen.tracer(1)
         p.color(random.choice(p_colors))
         p.shapesize(stretch_wid = p_size * 0.2, stretch_len = p_size, outline = 1)
         p.shape("circle")
@@ -88,6 +94,7 @@ def spawn_in_scene():
     p.hideturtle()
     p.color("blue")
     p.showturtle()
+    moveable = True
 
 screen.bgcolor("black")
 spawn_in_scene()
@@ -249,19 +256,71 @@ screen.listen()
 screen.onkey(down, "Down")
 screen.listen()
 
-#game physics:
+#game mechanics:
+def title_upd():
+    global travelling
+    global load_done
+    if travelling == True:
+        load_done = False
+        screen.title("Teleporting to Fairy Land...")
+        screen.bgcolor("black")
+        p.hideturtle()
+        p.clear()
+        t.shapesize(stretch_wid = 0.2, stretch_len = 1, outline = 1)
+        t.speed(2)
+        t.shape("circle")
+        t.pencolor("green")
+        t.color("pink")
+        t.showturtle()
+        t.penup()
+        t.goto(0, 0)
+        #t.color("pink")
+        t.dot(15, "pink")
+        t.goto(45, 20)
+        t.dot(12, "green")
+        t.goto(60, 15)
+        t.dot(9, "yellow")
+        t.goto(-20, 15)
+        t.dot(6, "orange")
+        t.goto(-15, 20)
+        t.dot(3, "purple")
+        load_done = True
+        t.clear()
+        t.hideturtle()
+        time.sleep(1.5)
+        travelling = False
+    #if travelling == False:
+
+def fairydust_message():
+    global fd_amount
+    global fairydust
+    global fairydust_msg
+    if fairydust_msg == True:
+        t.hideturtle()
+        t.goto(footer)
+        t.write("<from " + from1 + ">  + " + str(fd_amount) + " fairydust", align = "right", font = ("Courier New", 15, "italic"))
+        fd_amount = 0
+        fairydust += 5
+        fd.goto(stats_corner)
+        fd.write("fd." + str(fairydust) + ".m." + str(magic) + ".", align = "right", font = ("Verdana", 5, "bold"))
+        fairydust_msg = False
+
 def boundary_l():
-    if p.distance(b) <= 1:
+    if p.distance(l) <= 1:
         b.color("red")
         b_msg = random.choice(["Hey!", "stoooppp", "nuh-huh", "too far out!", "life's not that ez."])
-        b.write(b_msg, align = "left", font = ("Verdana", 5, "underline"))
-        b.color("red")
-        b.backward(80)
+        t.hidturtle()
+        t.goto(0, 0)
+        t.pencolor(red)
+        t.write(b_msg, align = "left", font = ("Verdana", 5, "underline"))
+        #b.color("red")
+        p.backward(80)
     else:
         b.clear()
+        t.clear()
 
 def boundary_r():
-    if p.distance(b) <= 1:
+    if p.distance(r) <= 1:
         b.color("red")
         b_msg = random.choice(["Hey!", "stoooppp", "nuh-huh", "too far out!", "life's not that ez."])
         b.write(b_msg, align = "right", font = ("Verdana", 5, "underline"))
@@ -271,6 +330,18 @@ def boundary_r():
         b.clear()
 
 #maintenance
+def freeze():
+    p.speed(0)
+    p.hideturtle()
+    p.goto(0, 0)
+    p.speed(2)
+    p.showturtle()
+
+def move_lock():
+    global moveable
+    if moveable == False:
+        screen.ontimer(freeze, 10)
+
 def script_clearer():
     fd.clear()
 
@@ -296,44 +367,9 @@ screen.ontimer(shop_notif, 288000)  #every 4.8 mins; for store notif/alert
 while True:
     trail_clear()  #clears p-turtle's trail every 1.5 seconds.
     if travelling == True:
-        load_done = False
-        screen.title("Teleporting to Fairy Land...")
-        screen.bgcolor("black")
-        p.hideturtle()
-        p.clear()
-        t.shapesize(stretch_wid = 0.2, stretch_len = 1, outline = 1)
-        t.speed(2)
-        t.shape("circle")
-        t.pencolor("green")
-        t.color("pink")
-        t.showturtle()
-        t.penup()
-        t.goto(0, 0)
-        #t.color("pink")
-        t.dot(5, "pink")
-        t.goto(15, 20)
-        t.dot(4, "green")
-        t.goto(20, 15)
-        t.dot(3, "yellow")
-        t.goto(-20, 15)
-        t.dot(2, "orange")
-        t.goto(-15, 20)
-        t.dot(1, "purple")
-        load_done = True
-        t.clear()
-        t.hideturtle()
-        time.sleep(1.5)
-        travelling = False
-    #if travelling == False:
+        title_upd()
     if fairydust_msg == True:
-        t.hideturtle()
-        t.goto(footer)
-        t.write("<from " + from1 + ">  + " + str(fd_amount) + " fairydust", align = "right", font = ("Courier New", 15, "italic"))
-        fd_amount = 0
-        fairydust += 5
-        fd.goto(stats_corner)
-        fd.write("fd." + str(fairydust) + ".m." + str(magic) + ".", align = "right", font = ("Verdana", 5, "bold"))
-        fairydust_msg = False
+        fairydust_message()
     if fairydust_msg == False:
         t.clear()
         fd.clear()
