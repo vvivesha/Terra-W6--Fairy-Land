@@ -49,6 +49,10 @@ p = turtle.Turtle()
 fd = turtle.Turtle()  #fd for fairydust
 m = turtle.Turtle()  #merchant-fairy-turtle
 
+#quest-fairies:
+f = turtle.Turtle() #quest
+f1 = turtle.Turtle() #red
+
 p.penup()
 t.color("green")
 width = screen.window_width()
@@ -76,6 +80,54 @@ up1 = "up,"
 down1 = "down,"
 left1 = "left,"
 right1 = "and right"
+
+attitude = " "
+quest = False
+fairy_scriptm1 = ["Get on my level.", "Who even are you", "ta-ta", "buh bye", "oh no"]
+fairy_scriptn1 = ["hiya", "hru?!", "there's a free sample wand in the shop", "you look cool", "goodluck"]
+fairy_scriptm2 = ["*poof*", "*side-eyes you*", "*looks you up and down*", "*rolls eyes*", "*turns its back at you*"]
+fairy_scriptn2 = ["*smiles*", "*waves excitedly*", "*winks*", "*hugs you*", "*twirls*"]
+fairy_color = ["pink", "orange", "yellow", "purple", "white"]
+fairy_m_or_n = ["m", "n"]
+
+#quest fairy for fairydust spawning stuff:
+def quest_found():
+    global quest
+    if p.distance(f) <= 0:
+        quest = True
+
+def quest_fairy():
+    f.penup()
+    f.goto(0, 0)
+    f.showturtle()
+    f.color("red")
+    f.pencolor("white")
+    f.shape("circle")
+    f.shapesize(stretch_wid = 0.2, stretch_len = 2, outline = 2)
+    f.write("<approach for quest>", align = "left", font = ("Courier New", 10, "normal"))
+    screen.ontimer(quest_found, 3000) #checks for quests every 3 secs
+
+#regular fairies:
+def fairy_interaction():
+    global attitude
+    if p.distance(f1) <= 0:
+        f1.clear()
+        attitude = random.choice(fairy_m_or_n)
+        if attitude == "m":
+            f1.write(random.choice(fairy_scriptm1) + " " + random.choice(fairy_scriptm2), align = "left", font = ("Courier New", 10, "italic"))
+        if attitude == "n":
+            f1.write(random.choice(fairy_scriptn1) + " " + random.choice(fairy_scriptn2), align = "left", font = ("Courier New", 10, "italic")
+        f1.hideturtle()
+
+def fairy_spawn():
+    f1.penup()
+    f1.goto(-30, footer_y)
+    f1.color(random.choice(fairy_color))
+    f1.pencolor("white")
+    f1.shapesize(stretch_wid = 1, stretch_len = 1.8, outline = 2)
+    f1.showturtle()
+    f1.write("<approach to chat>", align = "left", font = ("Courier New", 10, "normal"))
+    
 
 def loading():
     screen.tracer(0)
@@ -125,6 +177,7 @@ def move_tut():
         if up1 == ", " and down1 == ", " and left1 == ", " and right1 == ", ":
             m_tut = True
             q.clear()
+            shop_notif() #needed..?
 
 
 
@@ -519,7 +572,7 @@ def shop_refresh_timer():
 
 def shop_notif_timer():
     shop_notif()
-    screen.ontimer(shop_notif_timer, 288000)  #every 4.8 mins; for store notif/alert
+    screen.ontimer(shop_notif_timer, 15000)  #every 15 secs; for store notif/alert
 
 def fairydust_msg_timer():
     fairydust_message()
