@@ -40,6 +40,7 @@ store_working = True
 moveable = False
 
 q = turtle.Turtle()  #random work for the game
+b = turtle.Turtle()
 l = turtle.Turtle()  #for left boundary
 r = turtle.Turtle()  #for right boundary
 t = turtle.Turtle()
@@ -64,50 +65,35 @@ stats_corner = (p_max, footer_y) #close by dr_corner but a bit elevated on y-axi
 shop_corner = ((n_max * -1) + 50, u_max - 50)
 magic = 0 #magic amount or level of magic. Total needed = 8 for now..?
 
-l.showturtle()
-r.showturtle()
-l.penup()
-r.penup()
-screen.tracer(0)
-l.goto(n_max - 10, 0)
-r.goto(p_max + 10, 0)
-l.shapesize()
+up_tried = False
+left_tried = False
+down_tried = False
+right_tried = False
 
-p.hideturtle()
-p.speed(2)
-
-def spawn_in_scene():
-    global moveable
-    global p_size
+def loading():
+    screen.tracer(0)
+    q.penup()
+    q.goto(0, 0)
+    q.dot(100, "white")
+    q.color("green")
+    q.write("LOADING...", align = "center", font = ("Impact", 30, "bold"))
     screen.tracer(1)
-    p.showturtle()
-    for loop in range(20):
-        screen.tracer(0)
-        p.setheading(0)
-        p.left(90)
-        screen.tracer(1)
-        p.color(random.choice(p_colors))
-        p.shapesize(stretch_wid = p_size * 0.2, stretch_len = p_size, outline = 1)
-        p.shape("circle")
-        p_size -= 2
-    time.sleep(1.5)
-    p.hideturtle()
-    p.color("blue")
-    p.showturtle()
-    moveable = True
 
-screen.bgcolor("black")
-spawn_in_scene()
-p.shapesize(stretch_wid = 0.2, stretch_len = 1, outline = 1)
-p.shape("circle")
-p.pencolor("green")
-p.color("blue")
-p.showturtle()
+def move_tut():
+    global right_tried
+    global left_tried
+    global up_tried
+    global down_tried
+    q.clear()
+    q.goto(0, 0)
+    q.write("Use arrow keys to move. Try them out!")
+
 
 
 def left():
     global active
     global zzz
+    global
     zzz = False
     active = True
     p.showturtle()
@@ -257,6 +243,10 @@ screen.onkey(down, "Down")
 screen.listen()
 
 #game mechanics:
+def travelling_msg_falsifier():
+    global travelling
+    travelling = False
+
 def title_upd():
     global travelling
     global load_done
@@ -275,21 +265,25 @@ def title_upd():
         t.penup()
         t.goto(0, 0)
         #t.color("pink")
-        t.dot(15, "pink")
-        t.goto(45, 20)
-        t.dot(12, "green")
-        t.goto(60, 15)
-        t.dot(9, "yellow")
-        t.goto(-20, 15)
-        t.dot(6, "orange")
+        t.dot(60, "pink")
+        t.goto(145, 60)
+        t.dot(48, "green")
+        t.goto(60, 115)
+        t.dot(36, "yellow")
+        t.goto(-20, 215)
+        t.dot(24, "orange")
         t.goto(-15, 20)
-        t.dot(3, "purple")
+        t.dot(12, "purple")
         load_done = True
         t.clear()
         t.hideturtle()
-        time.sleep(1.5)
-        travelling = False
+        #time.sleep(1.5)
+        screen.ontimer(travelling_msg_falsifier, 3500)
     #if travelling == False:
+
+def fairydust_msg_falsifier():
+    global fairydust_msg
+    fairydust_msg = False
 
 def fairydust_message():
     global fd_amount
@@ -298,12 +292,12 @@ def fairydust_message():
     if fairydust_msg == True:
         t.hideturtle()
         t.goto(footer)
-        t.write("<from " + from1 + ">  + " + str(fd_amount) + " fairydust", align = "right", font = ("Courier New", 15, "italic"))
-        fd_amount = 0
+        #fd_amount
         fairydust += 5
+        t.write("<from " + from1 + ">  + " + str(fd_amount) + " fairydust", align = "right", font = ("Courier New", 15, "italic"))
         fd.goto(stats_corner)
         fd.write("fd." + str(fairydust) + ".m." + str(magic) + ".", align = "right", font = ("Verdana", 5, "bold"))
-        fairydust_msg = False
+        screen.ontimer(fairydust_msg_falsifier, 3500)
 
 def boundary_l():
     if p.distance(l) <= 1:
@@ -356,6 +350,50 @@ def shop_notif():
     q.goto(footer)
     q.write("Store will open in 1 minute", align = "center", font = ("Verdana", 10, "underline"))
 
+l.showturtle()
+r.showturtle()
+l.penup()
+r.penup()
+screen.tracer(0)
+l.goto(n_max - 10, 0)
+r.goto(p_max + 10, 0)
+l.shapesize()
+
+p.hideturtle()
+p.speed(2)
+
+def spawn_in_scene():
+    global moveable
+    global p_size
+    screen.tracer(1)
+    p.showturtle()
+    q.clear()
+    for loop in range(20):
+        screen.tracer(0)
+        p.setheading(0)
+        p.left(90)
+        screen.tracer(1)
+        p.color(random.choice(p_colors))
+        p.shapesize(stretch_wid = p_size * 0.2, stretch_len = p_size, outline = 1)
+        p.shape("circle")
+        p_size -= 2
+    #time.sleep(1.5)
+    p.hideturtle()
+    p.color("blue")
+    p.showturtle()
+    loading()
+    moveable = True
+    move_tut()
+    if response == b:
+        fairydust_message()
+
+screen.bgcolor("black")
+spawn_in_scene()
+p.shapesize(stretch_wid = 0.2, stretch_len = 1, outline = 1)
+p.shape("circle")
+p.pencolor("green")
+p.color("blue")
+p.showturtle()
 
 screen.ontimer(boundary_l, 100)
 screen.ontimer(boundary_r, 100)
