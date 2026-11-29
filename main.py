@@ -95,23 +95,31 @@ def move_tut():
     global right1
     global m_tut
     if m_tut == False:
+        q.color("white")
         q.clear()
         q.hideturtle()
         q.goto(0, 0)
-        q.write("Use arrow keys to move. Try them out!")
+        q.write("Use arrow keys to move. Try them out!", align = "center", font = ("Verdana", 18, "bold"))
         q.penup()
         q.setheading(0)
         q.right(90)
         q.forward(50)
         if down_tried == True:
-            down = " "
+            down1 = " "
         if up_tried == True:
-            up = " "
+            up1 = " "
         if left_tried == True:
-            left = " "
+            left1 = " "
         if right_tried == True:
-            right = " "
+            right1 = " "
         q.write("Press the " + up1 + ", " + down1 + ", " + left1 + ", and " + right1 + " arrow keys to complete the tutorial.", align = "center", font = ("Verdana", 10, "underline"))
+        q.setheading(0)
+        q.right(90)
+        q.forward(50)
+        q.color("pink")
+        q.write("<FG>  PSST! You are the fairy in blue!", align = "center", font = ("Courier New", 10, "italic"))
+        if up1 == " ", down1 == " ", left1 == " ", right1 == " ":
+            m_tut = True
 
 
 
@@ -294,8 +302,8 @@ def title_upd():
         load_done = False
         screen.title("Teleporting to Fairy Land...")
         screen.bgcolor("black")
-        p.hideturtle()
-        p.clear()
+        #p.hideturtle()
+        #p.clear()
         t.shapesize(stretch_wid = 0.2, stretch_len = 1, outline = 1)
         t.speed(2)
         t.shape("circle")
@@ -453,3 +461,4 @@ while True:
         fd.clear()
 
 #fd_amount = fairydust_amount but quicker to type.
+screen.update()
