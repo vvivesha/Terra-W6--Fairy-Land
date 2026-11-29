@@ -70,10 +70,10 @@ up_tried = False
 left_tried = False
 down_tried = False
 right_tried = False
-up1 = "up"
-down1 = "down"
-left1 = "left"
-right1 = "right"
+up1 = "up,"
+down1 = "down,"
+left1 = "left,"
+right1 = "and right"
 
 def loading():
     screen.tracer(0)
@@ -112,13 +112,13 @@ def move_tut():
             left1 = " "
         if right_tried == True:
             right1 = " "
-        q.write("Press the " + up1 + ", " + down1 + ", " + left1 + ", and " + right1 + " arrow keys to complete the tutorial.", align = "center", font = ("Verdana", 10, "underline"))
+        q.write("Press the " + up1 + down1 + left1 + right1 + " arrow keys to complete the tutorial.", align = "center", font = ("Verdana", 10, "underline"))
         q.setheading(0)
         q.right(90)
         q.forward(50)
         q.color("pink")
         q.write("<FG>  PSST! You are the fairy in blue!", align = "center", font = ("Courier New", 10, "italic"))
-        if up1 == " ", down1 == " ", left1 == " ", right1 == " ":
+        if up1 == ", " and down1 == ", " and left1 == ", " and right1 == ", ":
             m_tut = True
 
 
