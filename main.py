@@ -65,10 +65,15 @@ stats_corner = (p_max, footer_y) #close by dr_corner but a bit elevated on y-axi
 shop_corner = ((n_max * -1) + 50, u_max - 50)
 magic = 0 #magic amount or level of magic. Total needed = 8 for now..?
 
+m_tut = False #False if incomplete; True if completed.
 up_tried = False
 left_tried = False
 down_tried = False
 right_tried = False
+up = "up"
+down = "down"
+left = "left"
+right = "right"
 
 def loading():
     screen.tracer(0)
@@ -84,16 +89,36 @@ def move_tut():
     global left_tried
     global up_tried
     global down_tried
-    q.clear()
-    q.goto(0, 0)
-    q.write("Use arrow keys to move. Try them out!")
+    global Up
+    global down
+    global left
+    global right
+    global m_tut
+    if m_tut == False:
+        q.clear()
+        q.hideturtle()
+        q.goto(0, 0)
+        q.write("Use arrow keys to move. Try them out!")
+        q.penup()
+        q.setheading(0)
+        q.right(90)
+        q.forward(50)
+        if down_tried == True:
+            down = " "
+        if up_tried == True:
+            up = " "
+        if left_tried == True:
+            left = " "
+        if right_tried == True:
+            right = " "
+        q.write("Press the " + up + ", " + down + ", " + left + ", and " + right + " arrow keys to complete the tutorial.", align = "center", font = ("Verdana", 10, "underline"))
 
 
 
 def left():
     global active
     global zzz
-    global
+    global left_tried
     zzz = False
     active = True
     p.showturtle()
@@ -103,20 +128,28 @@ def left():
     screen.tracer(1)
     p.forward(50)
     active = False
+    left_tried = True
+    if m_tut == False:
+        move_tut()
 
 def right():
     global active
     global zzz
+    global right_tried
     zzz = False
     active = True
     p.showturtle()
     p.setheading(0)
     p.forward(50)
     active = False
+    right_tried = True
+    if m_tut == False:
+        move_tut()
 
 def up():
     global active
     global zzz
+    global up_tried
     zzz = False
     active = True
     p.showturtle()
@@ -126,10 +159,14 @@ def up():
     screen.tracer(1)
     p.forward(50)
     active = False
+    up_tried = True
+    if m_tut == False:
+        move_tut()
 
 def down():
     global active
     global zzz
+    global down_tried
     zzz = False
     active = True
     p.showturtle()
@@ -139,6 +176,9 @@ def down():
     screen.tracer(1)
     p.forward(50)
     active = False
+    down_tried = True
+    if move_tut == False:
+        move_tut()
 
 def shop_refresh():
     global store_sv
