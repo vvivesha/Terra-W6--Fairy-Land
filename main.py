@@ -109,13 +109,13 @@ def move_tut():
         q.right(90)
         q.forward(50)
         if down_tried == True:
-            down1 = " "
+            down1 = ", "
         if up_tried == True:
-            up1 = " "
+            up1 = ", "
         if left_tried == True:
-            left1 = " "
+            left1 = ", "
         if right_tried == True:
-            right1 = " "
+            right1 = ", "
         q.write("Press the " + up1 + down1 + left1 + right1 + " arrow keys to complete the tutorial.", align = "center", font = ("Verdana", 10, "underline"))
         q.setheading(0)
         q.right(90)
@@ -247,7 +247,7 @@ def shop_refresh():
                 t.write("travelling...")
                 title_update = True
                 def window_status():
-                    screen.Title("Travelling to shop...")
+                    screen.title("Travelling to shop...")
                     screen.bgcolor("brown")
                     m.hideturtle()
                     m.penup()
@@ -367,6 +367,11 @@ def fairydust_msg_falsifier():
     global fairydust_msg
     fairydust_msg = False
 
+def fairydust_msg_runner():
+    global fairydust_msg
+    if fairydust_msg == True:
+        fairydust += 5
+
 def fairydust_message():
     global fd_amount
     global fairydust
@@ -375,7 +380,7 @@ def fairydust_message():
         t.hideturtle()
         t.goto(footer)
         #fd_amount
-        fairydust += 5
+        #fairydust += 5
         t.write("<from " + from1 + ">  + " + str(fd_amount) + " fairydust", align = "right", font = ("Courier New", 15, "italic"))
         screen.update()
         fd.goto(stats_corner)
@@ -539,3 +544,4 @@ fairydust_msg_timer()
 
 #fd_amount = fairydust_amount but quicker to type.
 #screen.update()
+screen.mainloop()
