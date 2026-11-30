@@ -516,6 +516,7 @@ def sample_wand():
     w.write("Press spacebar to use wand", align = "center", font = ("Verdana", 10, "italic"))
     w.color("green")
 
+screen.listen()
 screen.onkey(shop_refresh, "m")
 screen.listen()
 screen.onkey(grant_1, "1")
