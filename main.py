@@ -93,8 +93,9 @@ fairy_m_or_n = ["m", "n"]
 #quest fairy for fairydust spawning stuff:
 def quest_found():
     global quest
-    if p.distance(f) <= 0:
+    if p.distance(f) <= 30:
         quest = True
+    screen.ontimer(quest_found, 5000)
 
 def quest_fairy():
     f.penup()
@@ -105,28 +106,54 @@ def quest_fairy():
     f.shape("circle")
     f.shapesize(stretch_wid = 0.2, stretch_len = 2, outline = 2)
     f.write("<approach for quest>", align = "left", font = ("Courier New", 10, "normal"))
-    screen.ontimer(quest_found, 3000) #checks for quests every 3 secs
+    screen.ontimer(quest_found, 1000) #checks for quests every 3 secs
+
+def quest_complete():
+    global quest
+    if quest == True:
+        f.clear()
+        f.hideturtle()
+        f.goto(header)
+        f.write("<from Quest>  +10 fairydust", align = "center", font = ("Verdana", 20, "normal"))
+    else:
+        screen.ontimer(quest_complete, 3000)
 
 #regular fairies:
 def fairy_interaction():
     global attitude
-    if p.distance(f1) <= 0:
+    if p.distance(f1) <= 50:
         f1.clear()
+        p.color("purple")
+        p.goto(f1.pos())  #just learned how to make p-turtle teleport to f1-turtle! :>
+        p.color("blue")
         attitude = random.choice(fairy_m_or_n)
         if attitude == "m":
-            f1.write(random.choice(fairy_scriptm1) + " " + random.choice(fairy_scriptm2), align = "left", font = ("Courier New", 10, "italic"))
+            f1.clear()
+            f1.write("Fairy: " + random.choice(fairy_scriptm1) + " " + random.choice(fairy_scriptm2), align = "left", font = ("Courier New", 10, "italic"))
         if attitude == "n":
-            f1.write(random.choice(fairy_scriptn1) + " " + random.choice(fairy_scriptn2), align = "left", font = ("Courier New", 10, "italic")
+            f1.clear()
+            f1.write("Fairy: " + random.choice(fairy_scriptn1) + " " + random.choice(fairy_scriptn2), align = "left", font = ("Courier New", 10, "italic"))
         f1.hideturtle()
+    else:
+        f1.clear()
+        f1.hideturtle()
+        quest_fairy()
+    screen.ontimer(fairy_interaction, 5000)
 
 def fairy_spawn():
     f1.penup()
-    f1.goto(-30, footer_y)
+    f1.setheading(0)
+    f1.left(90)
+    f1.goto(-150, footer_y)
+    f1.showturtle()
     f1.color(random.choice(fairy_color))
     f1.pencolor("white")
-    f1.shapesize(stretch_wid = 1, stretch_len = 1.8, outline = 2)
+    f1.shape("circle")
+    f1.shapesize(stretch_wid = 0.5, stretch_len = 3, outline = 2)
     f1.showturtle()
     f1.write("<approach to chat>", align = "left", font = ("Courier New", 10, "normal"))
+    fairy_interaction()
+    screen.ontimer(fairy_spawn, 10000)
     
 
 def loading():
@@ -178,6 +205,7 @@ def move_tut():
             m_tut = True
             q.clear()
             shop_notif() #needed..?
+            fairy_spawn()
 
 
 
@@ -431,7 +459,8 @@ def fairydust_message():
     global fairydust_msg
     if fairydust_msg == True:
         t.hideturtle()
-        t.goto(footer)
+       # t.goto(footer)
+        t.goto(header)
         #fd_amount
         #fairydust += 5
         t.write("<from " + from1 + ">  + " + str(fd_amount) + " fairydust", align = "right", font = ("Courier New", 15, "italic"))
@@ -498,7 +527,8 @@ def script_clearer():
 
 def shop_notif():
     q.penup()
-    q.goto(footer)
+    #q.goto(footer)
+    q.goto(header)
     q.write("Store will open in 1 minute", align = "center", font = ("Verdana", 10, "underline"))
     screen.update()
 
