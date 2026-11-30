@@ -388,44 +388,7 @@ def down():
     if m_tut == True:
         q.clear()
 
-def shop_refresh():
-    global store_sv
-    global store_working
-    q.clear()  #so the store-notif msg only ends up staying for a few seconds
-    screen.update()
-    m.showturtle()
-    m.penup()
-    m.goto(shop_corner)
-    m.shapesize(stretch_wid = 5, stretch_len = 5, outline = 2)
-    if store_sv <= 0: #error
-        m.color("red")
-        m.write("Error", align = "center", font = ("Impact", 5, "italic"))
-        screen.update()
-        store_working = False
-    if store_sv >= 0:
-        m.color("orange")
-        m.pencolor("gray")
-        m.write(str(store_sv) + "/3 visits", align = "center", font = ("Courier New", 5, "normal"))
-        screen.update()
-        store_working = True
-    if store_sv > 3:
-        m.color("red")
-        m.write("Store locked. Wait 5 mins!", align = "center", font = ("Courier New", 5, "normal"))
-        screen.update()
-        store_working = False
-    else:  #if store_sv == 0:
-        m.color("green")
-        m.write("Store open!", align = "center", font = ("Courier New", 5, "normal"))
-        screen.update()
-        store_working = True
-    if store_working == True:
-        if p.distance(m) <= 5:
-            def open_store():
-                t.penup()
-                t.goto(header)
-                t.write("travelling...")
-                title_update = True
-                def window_status():
+def window_status():
                     screen.title("Travelling to shop...")
                     screen.bgcolor("brown")
                     m.hideturtle()
@@ -468,6 +431,45 @@ def shop_refresh():
                     m.forward(50)
                     m.write("Supernatural Wand: 100 fairydust", align = "center", font = ("Impact", 15, "italic"))
                     screen.update()
+
+def shop_refresh():
+    global store_sv
+    global store_working
+    q.clear()  #so the store-notif msg only ends up staying for a few seconds
+    screen.update()
+    m.showturtle()
+    m.penup()
+    m.goto(shop_corner)
+    m.shapesize(stretch_wid = 5, stretch_len = 5, outline = 2)
+    if store_sv <= 0: #error
+        m.color("red")
+        m.write("Error", align = "center", font = ("Impact", 5, "italic"))
+        screen.update()
+        store_working = False
+    if store_sv >= 0:
+        m.color("orange")
+        m.pencolor("gray")
+        m.write(str(store_sv) + "/3 visits", align = "center", font = ("Courier New", 5, "normal"))
+        screen.update()
+        store_working = True
+    if store_sv > 3:
+        m.color("red")
+        m.write("Store locked. Wait 5 mins!", align = "center", font = ("Courier New", 5, "normal"))
+        screen.update()
+        store_working = False
+    else:  #if store_sv == 0:
+        m.color("green")
+        m.write("Store open!", align = "center", font = ("Courier New", 5, "normal"))
+        screen.update()
+        store_working = True
+    if store_working == True:
+        if p.distance(m) <= 5:
+            #def open_store():
+            t.penup()
+            t.goto(header)
+            t.write("travelling...")
+            title_update = True
+                
 
 def grant_1():
     w.clear()
