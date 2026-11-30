@@ -147,10 +147,12 @@ def quest_info():
     global reward
     global quest_recieved
     if quest_recieved == True:
-        quest = random.choice(quest)
+        quest = random.choice(quests)
         reward = random.choice(rewards)
         f.clear()
-        f.write("<" + quest + " " + str(reward) + ">", align = "left", font = ("Courier New", 10, "underline"))
+        f.color("orange")
+        f.write("<" + quest + " for " + str(reward) + ">", align = "left", font = ("Courier New", 8, "underline"))
+        f.color("white")
         f.write("Return here when it's complete.", align = "right", font = ("Courier New", 10, "normal"))
 
 def quest_found():
@@ -180,6 +182,10 @@ def quest_found():
             quest3 = True
 
 def quest_fairy():
+    global quest_recieved
+    global quest
+    global reward
+    global quest_done
     f.penup()
     f.goto(0, 0)
     f.showturtle()
@@ -187,7 +193,13 @@ def quest_fairy():
     f.pencolor("white")
     f.shape("circle")
     f.shapesize(stretch_wid = 0.2, stretch_len = 2, outline = 2)
-    f.write("<approach for quest>", align = "left", font = ("Courier New", 10, "normal"))
+    if quest_recieved == True and quest_done == False:
+        f.clear()
+        f.color("orange")
+        f.write("<" + quest + " for " + str(reward) + ">", align = "left", font = ("Courier New", 7, "underline"))
+        f.color("white")
+    else:
+        f.write("<approach for quest>", align = "left", font = ("Courier New", 10, "normal"))
     screen.ontimer(quest_found, 1000) #checks for quests every 3 secs
 
 def quest_complete():
