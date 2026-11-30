@@ -53,6 +53,11 @@ m = turtle.Turtle()  #merchant-fairy-turtle
 f = turtle.Turtle() #quest
 f1 = turtle.Turtle() #red
 
+f1.setheading(0)
+f1.left(90)
+f.setheading(0)
+f.left(90)
+
 p.penup()
 t.color("green")
 width = screen.window_width()
@@ -81,21 +86,98 @@ down1 = "down,"
 left1 = "left,"
 right1 = "and right"
 
+#wand variables:
+equipped = "none"
+wand1 = False
+wand2 = False
+
 attitude = " "
-quest = False
+quest_recieved = False
 fairy_scriptm1 = ["Get on my level.", "Who even are you", "ta-ta", "buh bye", "oh no"]
 fairy_scriptn1 = ["hiya", "hru?!", "there's a free sample wand in the shop", "you look cool", "goodluck"]
 fairy_scriptm2 = ["*poof*", "*side-eyes you*", "*looks you up and down*", "*rolls eyes*", "*turns its back at you*"]
 fairy_scriptn2 = ["*smiles*", "*waves excitedly*", "*winks*", "*hugs you*", "*twirls*"]
 fairy_color = ["pink", "orange", "yellow", "purple", "white"]
 fairy_m_or_n = ["m", "n"]
+quests = ["buy & equip Sample Wand from shop!", "earn 15 fairydust", "talk to 3 nice fairies"]
+rewards = [30, 5, 8, 2, 10, 12, 3, 4, 9]
+quest = " "
+reward = " "
+quest1_done = False
+
+#rewards:
+def quest1_loot():
+    if quest1_done == True:
+        fd_amount += reward
+        fairydust += reward
+        fd.clear()
+        fd.penup()
+        fd.hideturtle()
+        fd.goto(header)
+        fd.write("<QUEST>  + " + str(fd_amount) + " fairydust", align = "center", font = ("Courier New", 15, "italic"))
+    else:
+        fd.clear()
+        fd.penup()
+        fd.hideturtle()
+        fd.goto(header)
+        fd.color("red")
+        fd.write("Finish the quest, first!")
+        fd.color("green")
+
+#quests:
+def quest1():
+    global quest1
+    global quest2
+    global quest3
+    global quest
+    global reward
+    global quest1_done
+    quest1_done = False
+    if quest1 == True:
+        if equipped == "wand1":
+            quest1_done = True
+            quest1_loot()
+        else:
+            quest_info()
+
 
 #quest fairy for fairydust spawning stuff:
-def quest_found():
+def quest_info():
     global quest
-    if p.distance(f) <= 30:
-        quest = True
+    global reward
+    global quest_recieved
+    if quest_recieved == True:
+        quest = random.choice(quest)
+        reward = random.choice(rewards)
+        f.clear()
+        f.write("<" + quest + " " + str(reward) + ">", align = "left", font = ("Courier New", 10, "underline"))
+        f.write("Return here when it's complete.", align = "right", font = ("Courier New", 10, "normal"))
+
+def quest_found():
+    global quest_recieved
+    global quest
+    global quest1
+    global quest2
+    global quest3
+    if p.distance(f) <= 50:
+        quest_recieved = True
+        quest_info()
+    else:
+        quest_recieved = False
     screen.ontimer(quest_found, 5000)
+    if quest_recieved == True:
+        if quest == "buy & equip Sample Wand from shop!":
+            quest1 = True
+            quest2 = False
+            quest3 = False
+        if quest == "earn 15 fairydust":
+            quest1 = False
+            quest2 = True
+            quest3 = False
+        if quest == "talk to 3 nice fairies":
+            quest1 = False
+            quest2 = False
+            quest3 = True
 
 def quest_fairy():
     f.penup()
@@ -109,8 +191,8 @@ def quest_fairy():
     screen.ontimer(quest_found, 1000) #checks for quests every 3 secs
 
 def quest_complete():
-    global quest
-    if quest == True:
+    global quest_recieved
+    if quest_recieved == True:
         f.clear()
         f.hideturtle()
         f.goto(header)
@@ -122,6 +204,8 @@ def quest_complete():
 def fairy_interaction():
     global attitude
     if p.distance(f1) <= 50:
+        f1.setheading(0)
+        f1.left(90)
         f1.clear()
         p.color("purple")
         p.goto(f1.pos())  #just learned how to make p-turtle teleport to f1-turtle! :>
@@ -370,7 +454,36 @@ def shop_refresh():
                     m.write("Supernatural Wand: 100 fairydust", align = "center", font = ("Impact", 15, "italic"))
                     screen.update()
 
+#wands bought:
+def sample_wand():
+    global wand1
+    global fairydust
+    global fd_amount
+    global equipped
+    fd_amount += 0
+    fairydust -= 0
+    wand1 = True
+    if equipped != "wand1" or equipped == "none":
+        equipped = "wand1"
+    fd.hideturtle()
+    fd.penup()
+    fd.goto(header)
+    fd.write("<STORE>  - " + str(fd_amount) + " fairydust", align = "center", font = ("Verdana", 15, "normal"))
+    w.hideturtle()
+    w.penup()
+    w.color("green")
+    w.goto(header)
+    f.clear()
+    q.clear()
+    w.write("<Sample Wand equipped>", align = "center", font = ("Impact", 15, "underline"))
+    w.goto(footer)
+    w.color("white")
+    w.write("Press spacebar to use wand", align = "center", font = ("Verdana", 10, "italic"))
+    w.color("green")
+
 screen.onkey(shop_refresh, "m")
+screen.listen()
+screen.onkey(sample_wand, "1")
 screen.listen()
 
 #animations
