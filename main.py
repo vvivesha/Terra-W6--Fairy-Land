@@ -1,5 +1,6 @@
 import time
 import random
+escaped = False
 load_done = False
 fairydust = 0
 fairydust_msg = False
@@ -48,6 +49,7 @@ t = turtle.Turtle()
 p = turtle.Turtle()
 fd = turtle.Turtle()  #fd for fairydust
 m = turtle.Turtle()  #merchant-fairy-turtle
+w = turtle.Turtle()  #for wands!
 
 #quest-fairies:
 f = turtle.Turtle() #quest
@@ -443,6 +445,7 @@ def shop_refresh():
                     m.setheading(0)
                     m.right(90)
                     m.forward(50)
+                    m.pencolor("red")
                     m.write("Novice Wand: 18 fairydust", align = "center", font = ("Courier New", 15, "normal"))
                     m.setheading(0)
                     m.right(90)
@@ -465,6 +468,22 @@ def shop_refresh():
                     m.forward(50)
                     m.write("Supernatural Wand: 100 fairydust", align = "center", font = ("Impact", 15, "italic"))
                     screen.update()
+
+def grant_1():
+    w.clear()
+    w.penup()
+    w.hideturtle()
+    w.goto(header)
+    w.color("green")
+    w.write("Sample Wand equipped. Press spacebar to use", align = "center", font = ("Courier New", 15, "underline"))
+
+def grant_2():
+    w.clear()
+    w.penup()
+    w.hideturtle()
+    w.goto(header)
+    w.color("green")
+    w.write("Starter Wand equipped. PRess spacebar to use", align = "center", font = ("Courier New", 15, "underline"))
 
 #wands bought:
 def sample_wand():
@@ -494,6 +513,10 @@ def sample_wand():
     w.color("green")
 
 screen.onkey(shop_refresh, "m")
+screen.listen()
+screen.onkey(grant_1, "1")
+screen.listen()
+screen.onkey(grant_2, "2")
 screen.listen()
 screen.onkey(sample_wand, "1")
 screen.listen()
@@ -752,4 +775,6 @@ fairydust_msg_timer()
 
 #fd_amount = fairydust_amount but quicker to type.
 #screen.update()
+if escaped == True:
+    turtle.done()
 screen.mainloop()
