@@ -804,8 +804,9 @@ def spawn_in_scene():
     #screen.tracer(1)
     p.showturtle()
     q.clear()
+    #screen.tracer(1)
     for loop in range(20):
-        screen.tracer(0)
+        screen.tracer(1)
         p.setheading(0)
         p.left(90)
         #screen.tracer(1)
@@ -814,6 +815,7 @@ def spawn_in_scene():
         p.shape("circle")
         p_size -= 2
         screen.update()
+        screen.tracer(1)
     #time.sleep(1.5)
     p.hideturtle()
     p.color("blue")
