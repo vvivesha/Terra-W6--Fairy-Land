@@ -389,48 +389,48 @@ def down():
         q.clear()
 
 def window_status():
-                    screen.title("Travelling to shop...")
-                    screen.bgcolor("brown")
-                    m.hideturtle()
-                    m.penup()
-                    m.goto(header)
-                    m.color("white")
-                    m.pencolor("white")
-                    m.write("Press 1-8 (top-bottom) to purchase a wand. No refunds.", align = "center", font = ("Verdana", 20, "underline"))
-                    m.setheading(0)
-                    m.right(90)
-                    m.forward(70)
-                    m.write("Sample Wand: 0 fairydust", align = "center", font = ("Courier New", 15, "normal"))
-                    m.setheading(0)
-                    m.right(90)
-                    m.forward(50)
-                    m.write("Starter Wand: 10 fairydust", align = "center", font = ("Courier New", 15, "normal"))
-                    m.setheading(0)
-                    m.right(90)
-                    m.forward(50)
-                    m.pencolor("red")
-                    m.write("Novice Wand: 18 fairydust", align = "center", font = ("Courier New", 15, "normal"))
-                    m.setheading(0)
-                    m.right(90)
-                    m.forward(50)
-                    m.write("Junior Wand: 25 fairydust", align = "center", font = ("Courier New", 15, "normal"))
-                    m.setheading(0)
-                    m.right(90)
-                    m.forward(50)
-                    m.write("Professional Wand: 40 fairydust", align = "center", font = ("Courier New", 15, "normal"))
-                    m.setheading(0)
-                    m.right(90)
-                    m.forward(50)
-                    m.write("Senior Wand: 65 fairydust", align = "center", font = ("Courier New", 15, "normal"))
-                    m.setheading(0)
-                    m.right(90)
-                    m.forward(50)
-                    m.write("Expert Wand: 80 fairydust", align = "center", font = ("Courier NEw", 15, "normal"))
-                    m.setheading(0)
-                    m.right(90)
-                    m.forward(50)
-                    m.write("Supernatural Wand: 100 fairydust", align = "center", font = ("Impact", 15, "italic"))
-                    screen.update()
+    screen.title("Travelling to shop...")
+    screen.bgcolor("brown")
+    m.hideturtle()
+    m.penup()
+    m.goto(header)
+    m.color("white")
+    m.pencolor("white")
+    m.write("Press 1-8 (top-bottom) to purchase a wand. No refunds.", align = "center", font = ("Verdana", 20, "underline"))
+    m.setheading(0)
+    m.right(90)
+    m.forward(70)
+    m.write("Sample Wand: 0 fairydust", align = "center", font = ("Courier New", 15, "normal"))
+    m.setheading(0)
+    m.right(90)
+    m.forward(50)
+    m.write("Starter Wand: 10 fairydust", align = "center", font = ("Courier New", 15, "normal"))
+    m.setheading(0)
+    m.right(90)
+    m.forward(50)
+    m.pencolor("red")
+    m.write("Novice Wand: 18 fairydust", align = "center", font = ("Courier New", 15, "normal"))
+    m.setheading(0)
+    m.right(90)
+    m.forward(50)
+    m.write("Junior Wand: 25 fairydust", align = "center", font = ("Courier New", 15, "normal"))
+    m.setheading(0)
+    m.right(90)
+    m.forward(50)
+    m.write("Professional Wand: 40 fairydust", align = "center", font = ("Courier New", 15, "normal"))
+    m.setheading(0)
+    m.right(90)
+    m.forward(50)
+    m.write("Senior Wand: 65 fairydust", align = "center", font = ("Courier New", 15, "normal"))
+    m.setheading(0)
+    m.right(90)
+    m.forward(50)
+    m.write("Expert Wand: 80 fairydust", align = "center", font = ("Courier NEw", 15, "normal"))
+    m.setheading(0)
+    m.right(90)
+    m.forward(50)
+    m.write("Supernatural Wand: 100 fairydust", align = "center", font = ("Impact", 15, "italic"))
+    screen.update()
 
 def shop_refresh():
     global store_sv
@@ -441,27 +441,28 @@ def shop_refresh():
     m.penup()
     m.goto(shop_corner)
     m.shapesize(stretch_wid = 5, stretch_len = 5, outline = 2)
-    if store_sv <= 0: #error
-        m.color("red")
-        m.write("Error", align = "center", font = ("Impact", 5, "italic"))
-        screen.update()
-        store_working = False
-    if store_sv >= 0:
-        m.color("orange")
-        m.pencolor("gray")
-        m.write(str(store_sv) + "/3 visits", align = "center", font = ("Courier New", 5, "normal"))
-        screen.update()
-        store_working = True
-    if store_sv > 3:
-        m.color("red")
-        m.write("Store locked. Wait 5 mins!", align = "center", font = ("Courier New", 5, "normal"))
-        screen.update()
-        store_working = False
-    else:  #if store_sv == 0:
-        m.color("green")
-        m.write("Store open!", align = "center", font = ("Courier New", 5, "normal"))
-        screen.update()
-        store_working = True
+    store_working = True
+    #if store_sv <= 0: #error
+     #   m.color("red")
+      #  m.write("Error", align = "center", font = ("Impact", 5, "italic"))
+       # screen.update()
+       # store_working = False
+    #if store_sv >= 0:
+    #    m.color("orange")
+     #   m.pencolor("gray")
+      #  m.write(str(store_sv) + "/3 visits", align = "center", font = ("Courier New", 5, "normal"))
+     #   screen.update()
+     #   store_working = True
+    #if store_sv > 3:
+    #    m.color("red")
+    #    m.write("Store locked. Wait 5 mins!", align = "center", font = ("Courier New", 5, "normal"))
+     #   screen.update()
+      #  store_working = False
+   # else:  #if store_sv == 0:
+    #    m.color("green")
+     #   m.write("Store open!", align = "center", font = ("Courier New", 5, "normal"))
+      #  screen.update()
+       # store_working = True
     if store_working == True:
         if p.distance(m) <= 5:
             #def open_store():
@@ -469,6 +470,7 @@ def shop_refresh():
             t.goto(header)
             t.write("travelling...")
             title_update = True
+            window_status()
                 
 
 def grant_1():
@@ -522,6 +524,8 @@ screen.onkey(grant_2, "2")
 screen.listen()
 screen.onkey(sample_wand, "1")
 screen.listen()
+
+#screen.ontimer(shop_refresh, 15000)
 
 #animations
 def sleepy():
