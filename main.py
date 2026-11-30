@@ -108,6 +108,7 @@ reward = " "
 quest1_done = False
 quest2_done = False
 quest3_done = False
+quest_done = False
 
 #rewards:
 def quest1_loot():
@@ -343,7 +344,7 @@ def fairy_spawn():
     f1.showturtle()
     f1.write("<approach to chat>", align = "left", font = ("Courier New", 10, "normal"))
     fairy_interaction()
-    screen.ontimer(fairy_spawn, 10000)
+    screen.ontimer(fairy_spawn, 20000)
     
 
 def loading():
@@ -366,6 +367,15 @@ def move_tut():
     global left1
     global right1
     global m_tut
+    #these 5 if-conditionals were moved from the indicated area below*
+    if down_tried == True:
+            down1 = ", "
+    if up_tried == True:
+        up1 = ", "
+    if left_tried == True:
+        left1 = ", "
+    if right_tried == True:
+        right1 = ", "
     if m_tut == False:
         q.color("white")
         q.clear()
@@ -377,14 +387,7 @@ def move_tut():
         q.setheading(0)
         q.right(90)
         q.forward(50)
-        if down_tried == True:
-            down1 = ", "
-        if up_tried == True:
-            up1 = ", "
-        if left_tried == True:
-            left1 = ", "
-        if right_tried == True:
-            right1 = ", "
+        #cut from here
         q.write("Press the " + up1 + down1 + left1 + right1 + " arrow keys to complete the tutorial.", align = "center", font = ("Verdana", 10, "underline"))
         q.setheading(0)
         q.right(90)
@@ -608,6 +611,8 @@ def sample_wand():
     w.write("Press spacebar to use wand", align = "center", font = ("Verdana", 10, "italic"))
     w.color("green")
 
+screen.listen()
+screen.onkey(fairy_spawn, "f")
 screen.listen()
 screen.onkey(shop_refresh, "p")
 screen.listen()
