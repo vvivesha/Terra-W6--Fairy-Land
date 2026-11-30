@@ -153,7 +153,7 @@ def quest_info():
         reward = random.choice(rewards)
         f.clear()
         f.color("orange")
-        f.write("<" + quest + " for " + str(reward) + ">", align = "left", font = ("Courier New", 8, "underline"))
+        f.write("<" + quest + " for " + str(reward) + " fairydust>", align = "left", font = ("Courier New", 8, "underline"))
         f.color("white")
         f.write("Return here when it's complete.", align = "right", font = ("Courier New", 10, "normal"))
 
@@ -198,7 +198,7 @@ def quest_fairy():
     if quest_recieved == True and quest_done == False:
         f.clear()
         f.color("orange")
-        f.write("<" + quest + " for " + str(reward) + ">", align = "left", font = ("Courier New", 7, "underline"))
+        f.write("<" + quest + " for " + str(reward) + " fairydust>", align = "left", font = ("Courier New", 7, "underline"))
         f.color("white")
     else:
         f.write("<approach for quest>", align = "left", font = ("Courier New", 10, "normal"))
