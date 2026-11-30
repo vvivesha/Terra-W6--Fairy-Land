@@ -106,10 +106,57 @@ rewards = [30, 5, 8, 2, 10, 12, 3, 4, 9]
 quest = " "
 reward = " "
 quest1_done = False
+quest2_done = False
+quest3_done = False
 
 #rewards:
 def quest1_loot():
+    global quest1_done
+    global fd_amount
+    global fairydust
     if quest1_done == True:
+        fd_amount += reward
+        fairydust += reward
+        fd.clear()
+        fd.penup()
+        fd.hideturtle()
+        fd.goto(header)
+        fd.write("<QUEST>  + " + str(fd_amount) + " fairydust", align = "center", font = ("Courier New", 15, "italic"))
+    else:
+        fd.clear()
+        fd.penup()
+        fd.hideturtle()
+        fd.goto(header)
+        fd.color("red")
+        fd.write("Finish the quest, first!")
+        fd.color("green")
+
+def quest2_loot():
+    global quest2_done
+    global fd_amount
+    global fairydust
+    if quest2_done == True:
+        fd_amount += reward
+        fairydust += reward
+        fd.clear()
+        fd.penup()
+        fd.hideturtle()
+        fd.goto(header)
+        fd.write("<QUEST>  + " + str(fd_amount) + " fairydust", align = "center", font = ("Courier New", 15, "italic"))
+    else:
+        fd.clear()
+        fd.penup()
+        fd.hideturtle()
+        fd.goto(header)
+        fd.color("red")
+        fd.write("Finish the quest, first!")
+        fd.color("green")
+
+def quest3_loot():
+    global quest3_done
+    global fd_amount
+    global fairydust
+    if quest3_done == True:
         fd_amount += reward
         fairydust += reward
         fd.clear()
@@ -142,6 +189,36 @@ def quest1():
         else:
             quest_info()
 
+def quest2():
+    global quest1
+    global quest2
+    global quest3
+    global quest
+    global reward
+    global quest2_done
+    quest2_done = False
+    if quest2 == True:
+        if fairydust >= 15:
+            quest2_done = True
+            quest2_loot()
+        else:
+            quest_info()
+
+def quest3():
+    global quest1
+    global quest2
+    global quest3
+    global quest
+    global reward
+    global quest3_done
+    quest3_done = False
+    if quest3 == True:
+        if nice_count >= 3:
+            quest3_done = True
+            quest3_loot()
+        else:
+            quest_info()
+
 
 #quest fairy for fairydust spawning stuff:
 def quest_info():
@@ -149,6 +226,7 @@ def quest_info():
     global reward
     global quest_recieved
     if quest_recieved == True:
+        f.clear()
         quest = random.choice(quests)
         reward = random.choice(rewards)
         f.clear()
@@ -217,6 +295,8 @@ def quest_complete():
 #regular fairies:
 def fairy_interaction():
     global attitude
+    global mean_count
+    global nice_count
     if p.distance(f1) <= 50:
         f1.setheading(0)
         f1.left(90)
@@ -227,10 +307,22 @@ def fairy_interaction():
         attitude = random.choice(fairy_m_or_n)
         if attitude == "m":
             f1.clear()
+            mean_count += 1
             f1.write("Fairy: " + random.choice(fairy_scriptm1) + " " + random.choice(fairy_scriptm2), align = "left", font = ("Courier New", 10, "italic"))
+            t.hideturtle()
+            t.penup()
+            t.goto(-100, header_y)
+            t.color("pink")
+            t.write("Friendlies: " + str(nice_count))
         if attitude == "n":
             f1.clear()
+            nice_count += 1
             f1.write("Fairy: " + random.choice(fairy_scriptn1) + " " + random.choice(fairy_scriptn2), align = "left", font = ("Courier New", 10, "italic"))
+            t.hideturtle()
+            t.penup()
+            t.goto(-100, header_y)
+            t.color("pink")
+            t.write("Meanies: " + str(mean_count))
         f1.hideturtle()
     else:
         f1.clear()
@@ -517,7 +609,7 @@ def sample_wand():
     w.color("green")
 
 screen.listen()
-screen.onkey(shop_refresh, "m")
+screen.onkey(shop_refresh, "p")
 screen.listen()
 screen.onkey(grant_1, "1")
 screen.listen()
