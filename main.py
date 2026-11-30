@@ -235,6 +235,7 @@ def quest_info():
         f.write("<" + quest + " for " + str(reward) + " fairydust>", align = "left", font = ("Courier New", 8, "underline"))
         f.color("white")
         f.write("Return here when it's complete.", align = "right", font = ("Courier New", 10, "normal"))
+        #fairy_spawn()
 
 def quest_found():
     global quest_recieved
@@ -274,7 +275,7 @@ def quest_fairy():
     f.pencolor("white")
     f.shape("circle")
     f.shapesize(stretch_wid = 0.2, stretch_len = 2, outline = 2)
-    if quest_recieved == True and quest_done == False:
+    if quest_recieved == True:   #and quest_done == False:
         f.clear()
         f.color("orange")
         f.write("<" + quest + " for " + str(reward) + " fairydust>", align = "left", font = ("Courier New", 7, "underline"))
@@ -398,6 +399,7 @@ def move_tut():
             m_tut = True
             q.clear()
             shop_notif() #needed..?
+        if m_tut == True:
             fairy_spawn()
 
 
