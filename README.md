@@ -25,10 +25,20 @@ YOU'RE STUCK IN FAIRY LAND!!!
 - What did you use to make this project?
 --> Python code language and its Python Turtle feature!
 - How long did this take?
---> upwards of 9 hours. In between that and 10 hours, likely!
+--> upwards of 9 hours. (~9hrs 50min)
 # Controls:
 - Use your physical keyboard's arrow keys to move!
 - press "1" or "2" to buy and equip a wand! 
    - "1" for Sample Wand (at no cost!)
    - "2" for Starter Wand (costs some fairydust!)
+# pictures:
+<img width="991" height="589" alt="initial load-in" src="https://github.com/user-attachments/assets/f1076ee5-ef4c-4d84-9d14-eeab663aa27a" />
+<img width="913" height="604" alt="movement_tutorial" src="https://github.com/user-attachments/assets/73e27b8f-81dc-458e-aaf5-a7a940f13e69" />
+<img width="686" height="603" alt="quest_recieved" src="https://github.com/user-attachments/assets/03aa7aae-baf7-47c5-9311-6f31cc271d0f" />
+<img width="908" height="600" alt="quest_recieved_2" src="https://github.com/user-attachments/assets/6d399ad3-5191-4f67-a598-0e812cba06f5" />
+<img width="586" height="608" alt="wand_recieved" src="https://github.com/user-attachments/assets/e9b816d2-aa2c-43e7-a8a9-b655a3b75eec" />
+
+
+
+
   
